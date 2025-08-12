@@ -1,0 +1,214 @@
+$lightGreen: #b9E7e7;
+
+.app {
+    display: flex;
+    justify-content: center;
+
+    .container {
+        width: 1024px;
+
+        .auth {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+            height: 100vh;
+            background-color: $lightGreen;
+        }
+
+        .links {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        h1 {
+            font-size: 20px;
+            color: teal;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            padding: 50px;
+            background-color: white;
+            width: 200px;
+            gap: 20px;
+
+            input {
+                padding: 10px;
+                border: none;
+                border-bottom: 1px solid gray;
+            }
+
+            span {
+                font-size: 12px;
+                text-align: center;
+            }
+        }
+
+        /* NAVBAR */
+        .navbar {
+            .container {
+                padding: 10px 0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                .logo {
+                    img {
+                        height: 120px;
+                        width: 120px;
+                        /* px requis */
+                        object-fit: contain;
+                        display: block;
+                        /* supprime l’espace de baseline */
+                    }
+                }
+
+                .links {
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                }
+
+                h6 {
+                    font-size: 16px;
+                    font-weight: 300;
+                }
+
+                span {
+                    cursor: pointer;
+                }
+
+                .write {
+                    background-color: $lightGreen;
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 300;
+                    border: 1px solid white;
+                    transition: all 0.2s ease;
+
+                    &:hover {
+                        color: teal;
+                        background-color: white;
+                        border: 1px solid teal;
+                    }
+                }
+            }
+        }
+
+        /* HOME / POSTS */
+        .home {
+            .posts {
+                margin-top: 50px;
+                display: flex;
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .post {
+                display: flex;
+                gap: 16px;
+                align-items: stretch;
+                position: relative;
+                /* للـ z-index */
+
+                /* زوجي (even) على اليسار، فردي (odd) على اليمين */
+                &[data-parity="even"] {
+                    flex-direction: row;
+                }
+
+                &[data-parity="odd"] {
+                    flex-direction: row-reverse;
+                }
+
+                .img {
+                    flex: 2 1 0;
+                    position: relative;
+                    z-index: 0;
+
+                    &::after {
+                        content: "";
+                        position: absolute;
+                        inset: 0;
+                        background-color: $lightGreen;
+                        transform: translate(-20px, 20px);
+                        /* ظل افتراضي */
+                        z-index: -1;
+                        border-radius: 8px;
+                    }
+
+                    img {
+                        width: 100%;
+                        max-height: 400px;
+                        object-fit: cover;
+                        display: block;
+                        border-radius: 8px;
+                    }
+                }
+
+                /* لو أردت أن ينعكس اتجاه الظل مع تبديل الجهة */
+                &[data-parity="odd"] .img::after {
+                    transform: translate(20px, 20px);
+                }
+
+                .content {
+                    flex: 3 1 0;
+                    display: grid;
+                    gap: 8px;
+                }
+                button{
+                    width:max-content;
+                    padding: 10px 20px;
+                    border:none;
+                    cursor:pointer;
+                    background-color: white;
+                    border:1px solid ;
+                    color: teal;
+                }
+            }
+        }
+
+        /* اختياري: على الشاشات الصغيرة نخليها عمودية دائماً */
+        @media (max-width: 640px) {
+            .home .post {
+                flex-direction: column !important;
+            }
+        }
+
+    }
+}
+
+/* FOOTER (global pour ne pas dépendre de .app) */
+.footer {
+    margin-top: 100px;
+    background-color: $lightGreen;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    font-size: 12px;
+    padding: 20px 0;
+    /* garder le padding ici (pas sur .footer .container) */
+}
+
+.footer .container {
+    width: 1024px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    /* espace entre le logo et le texte */
+    flex-wrap: wrap;
+    /* évite l’écrasement sur mobile */
+}
+
+.footer__logo {
+    height: 32px;
+    width: auto;
+    display: block;
+}
